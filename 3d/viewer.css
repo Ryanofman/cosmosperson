@@ -103,3 +103,15 @@
 .d-label.cloud { transform: translate(-50%, 0); text-align: center; }
 .d-label.cloud::before { display: none; }
 #side text { font-size: 7.5px; }
+
+/* possible-shapes page: direction arrows over the canvas, and the key to its three registers */
+#arrows { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2; }
+#arrows text { font-family: var(--font-ui); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; paint-order: stroke; stroke: #000; stroke-width: 3px; }
+.d-key { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; color: var(--ink-2, #b9c0c6); }
+.d-key i { display: inline-block; width: 26px; height: 10px; margin-right: 9px; vertical-align: -1px; background: #e8b7c4; }
+.d-key .k-haze { background: linear-gradient(to right, rgba(232, 183, 196, 0.9), rgba(232, 183, 196, 0.12)); filter: blur(1.5px); }
+.d-key .k-hatch { background: repeating-linear-gradient(135deg, #e8b7c4 0 2px, transparent 2px 4px); }
+@media (max-width: 720px) { #arrows { height: 54vh; } }
+
+.d-link { display: inline-block; margin-top: 10px; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+.d-link:hover { color: var(--ink); }

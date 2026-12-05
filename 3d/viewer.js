@@ -33,6 +33,10 @@ try {
     fail('There is no depth study for this photo yet.');
     throw err;
 }
+if (data && data.disc && !new URLSearchParams(location.search).has('stars')) {       // a galaxy: its own view
+    location.replace(`/3d/disc.html?id=${encodeURIComponent(id)}`);
+    throw new Error('redirecting to the disc view');
+}
 if (!entry || !data.object) { fail('This photo has no published distance to place it at yet.'); throw new Error('no object distance'); }
 
 const canvas = $('stage');
@@ -407,6 +411,13 @@ if (layers) {   // the published layout seen from the side, to scale: Earth far 
     $('side').innerHTML = svg;
     $('side-note').textContent = clouds.map(c => `${c.name} is ${side(c)} (${c.true_pc.map(v => ly(v).toFixed(1)).join(' to ')} light-years from the star in all)`).join('; ')
         + '. Side by side in the photograph, they are about ' + fmt(ly(Math.max(...clouds.map(c => c.los_pc)) - Math.min(...clouds.map(c => c.los_pc)))) + ' light-years apart in depth.';
+    clouds.filter(c => data.shapes && data.shapes[c.id]).forEach(c => {
+        const a = document.createElement('a');
+        a.className = 'd-link';
+        a.href = `/3d/shapes.html?id=${encodeURIComponent(id)}&cloud=${encodeURIComponent(c.id)}`;
+        a.textContent = `See ${data.shapes[c.id].n} possible shapes of ${c.name} →`;
+        $('side-fig').appendChild(a);
+    });
 }
 
 {   // where the stars are: a histogram on a logarithmic distance axis, in light-years

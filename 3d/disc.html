@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Turning a galaxy — Cosmos Person</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css">
+    <link rel="stylesheet" href="/3d/viewer.css">
+</head>
+<body class="depth-page">
+    <canvas id="stage" aria-label="The galaxy's disc, turned from the view from Earth towards face-on"></canvas>
+    <svg id="arrows" aria-hidden="true"></svg>
+
+    <header class="d-head">
+        <a class="d-back" href="/" id="back">← Photo</a>
+        <p class="label d-kicker">Turning a galaxy · experimental</p>
+        <h1 id="title">…</h1>
+        <p class="d-lede" id="lede"></p>
+    </header>
+
+    <aside class="d-panel" id="panel">
+        <p class="d-move" id="moved">Seen from Earth: this is the photograph.</p>
+        <label class="d-slider">
+            <span>Turn towards face-on <b id="turn-label">0°</b></span>
+            <input type="range" id="turn" min="0" max="100" value="0" step="1">
+        </label>
+        <div class="d-row">
+            <button type="button" class="d-btn" id="earth">Back to Earth view</button>
+        </div>
+        <label class="d-check"><input type="checkbox" id="rows" checked> <span>Show the photograph's rows</span></label>
+        <label class="d-check"><input type="checkbox" id="guides" checked> <span>Show published landmarks</span></label>
+        <ul class="d-key">
+            <li><i class="k-solid"></i>Photographed light, laid on the disc's plane</li>
+            <li><i class="k-hatch"></i>Rows of the photograph: wide apart where it knows little</li>
+        </ul>
+        <p class="d-count" id="numbers"></p>
+        <details class="d-method">
+            <summary>What is real here</summary>
+            <ul id="method"></ul>
+        </details>
+    </aside>
+
+    <p class="d-hint" id="hint">Drag up or down, or use the slider, to turn the disc.</p>
+    <noscript><p class="d-hint">This view needs JavaScript and WebGL.</p></noscript>
+    <script type="module" src="/3d/disc.js"></script>
+</body>
+</html>

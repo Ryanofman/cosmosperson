@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Depth study — Cosmos Person</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css">
+    <link rel="stylesheet" href="/3d/viewer.css">
+</head>
+<body class="depth-page">
+    <canvas id="stage" aria-label="Three-dimensional view of the stars in this photograph"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+
+    <header class="d-head">
+        <a class="d-back" href="/" id="back">← Photo</a>
+        <p class="label d-kicker">Depth study · experimental</p>
+        <h1 id="title">…</h1>
+        <p class="d-lede" id="lede"></p>
+    </header>
+
+    <aside class="d-panel" id="panel">
+        <p class="d-move" id="moved">Viewed from Earth: this is the photograph.</p>
+        <div class="d-row">
+            <button type="button" class="d-btn" id="earth">Back to Earth view</button>
+        </div>
+        <label class="d-check"><input type="checkbox" id="show-measured" checked> <span><i class="d-dot measured"></i>Measured stars <b id="n-measured"></b></span></label>
+        <label class="d-check"><input type="checkbox" id="show-assisted"> <span><i class="d-dot assisted"></i>Model-assisted stars <b id="n-assisted"></b></span></label>
+        <label class="d-check" id="layers-row" hidden><input type="checkbox" id="show-layers" checked> <span>Nebula clouds at their published depths</span></label>
+        <label class="d-check" id="lift-row" hidden><input type="checkbox" id="lift" checked> <span>Lift the measured stars off the picture</span></label>
+        <label class="d-check" id="evidence-row" hidden><input type="checkbox" id="evidence"> <span>Show the pixels that were filled in</span></label>
+        <label class="d-check"><input type="checkbox" id="show-bars"> <span>Show each distance's uncertainty</span></label>
+        <label class="d-slider">
+            <span>Depth <b id="depth-label">true scale</b></span>
+            <input type="range" id="depth" min="0" max="100" value="100" step="1">
+        </label>
+        <label class="d-slider" id="nebx-row" hidden>
+            <span>Cloud depth <b id="nebx-label">true scale</b></span>
+            <input type="range" id="nebx" min="1" max="10" value="1" step="1">
+        </label>
+        <figure class="d-hist" id="side-fig" hidden>
+            <figcaption class="label">Side view of the published layout, to scale</figcaption>
+            <svg id="side" viewBox="0 0 300 104" role="img" aria-label="Side view: the clouds in front of and behind the star"></svg>
+            <p class="d-count" id="side-note"></p>
+        </figure>
+        <figure class="d-hist">
+            <figcaption class="label">Where the measured stars are</figcaption>
+            <svg id="hist" viewBox="0 0 300 120" role="img" aria-label="Histogram of star distances"></svg>
+            <p class="d-count" id="count"></p>
+        </figure>
+        <details class="d-method">
+            <summary>What is real here</summary>
+            <ul id="method"></ul>
+        </details>
+    </aside>
+
+    <p class="d-hint" id="hint">Drag, or use the arrow keys, to step sideways.</p>
+    <noscript><p class="d-hint">This view needs JavaScript and WebGL.</p></noscript>
+    <script type="module" src="/3d/viewer.js"></script>
+</body>
+</html>

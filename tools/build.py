@@ -1428,6 +1428,9 @@ def render_pages(manifest: dict) -> None:
             "licence": esc(entry.get("licence") or site.get("licence", "")),
             "badges_html": badges,
             "sky_link": sky_link,
+            # a depth study exists for this photo when tools/stars3d.py has made its star table
+            "depth_link": (f'<a class="text-link" href="/3d/?id={esc(entry["id"])}">Depth study (experimental)</a>'
+                           if (ROOT / "3d" / "data" / f"{entry['id']}.json").exists() else ""),
             "prev_id": esc(prev_e["id"]),
             "prev_title": esc(prev_e["title"]),
             "next_id": esc(next_e["id"]),

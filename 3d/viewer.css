@@ -1,0 +1,105 @@
+/* Depth study: a full-window WebGL stage with a small panel. Colours come from site.css. */
+
+.depth-page { margin: 0; overflow: hidden; background: #000; color: var(--ink); font-family: var(--font-ui); }
+
+#stage { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; cursor: grab; }
+#stage.dragging { cursor: grabbing; }
+
+#labels { position: fixed; inset: 0; pointer-events: none; }
+.d-label {
+    position: absolute;
+    transform: translate(12px, -50%);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    white-space: nowrap;
+    text-shadow: 0 0 6px #000, 0 0 2px #000;
+}
+.d-label::before {
+    content: '';
+    position: absolute;
+    left: -22px; top: 50%;
+    width: 16px; height: 16px;
+    margin-top: -9px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+}
+.d-label small { display: block; color: var(--ink-2, #b9c0c6); letter-spacing: 0.08em; text-transform: none; font-size: 0.6875rem; }
+
+.d-head { position: fixed; left: 28px; top: 22px; max-width: min(520px, calc(100vw - 56px)); pointer-events: none; }
+.d-head a { pointer-events: auto; }
+.d-back { font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-2, #b9c0c6); text-decoration: none; }
+.d-back:hover { color: var(--accent); }
+.d-kicker { margin: 18px 0 6px; color: var(--accent); }
+.d-head h1 { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.05; }
+.d-lede { margin: 10px 0 0; font-family: var(--font-display); font-size: 1.1rem; line-height: 1.5; color: var(--ink-2, #b9c0c6); text-shadow: 0 0 8px #000; }
+
+.d-panel {
+    position: fixed;
+    right: 24px; bottom: 24px;
+    width: min(330px, calc(100vw - 48px));
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+    padding: 18px 18px 14px;
+    background: rgba(10, 11, 14, 0.82);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+    font-size: 0.8125rem;
+}
+.d-move { margin: 0 0 12px; font-family: var(--font-display); font-size: 1.1rem; line-height: 1.35; }
+.d-row { display: flex; gap: 10px; margin-bottom: 12px; }
+.d-btn {
+    font: inherit; font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 9px 14px; color: var(--ink); background: none; border: 1px solid var(--line-strong); cursor: pointer;
+}
+.d-btn:hover { border-color: var(--accent); color: var(--accent); }
+.d-check { display: flex; gap: 9px; align-items: baseline; margin: 7px 0; cursor: pointer; }
+.d-check input { accent-color: var(--accent); }
+.d-check b, .d-slider b { font-weight: 400; color: var(--ink-2, #b9c0c6); }
+.d-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; }
+.d-dot.measured { background: #fff; }
+.d-dot.assisted { border: 1px solid #fff; opacity: 0.7; }
+.d-slider { display: grid; gap: 6px; margin: 12px 0 4px; }
+.d-slider input { width: 100%; accent-color: var(--accent); }
+.d-hist { margin: 14px 0 0; }
+.d-hist figcaption { color: var(--ink-3, #7d858c); margin-bottom: 6px; }
+.d-hist svg { width: 100%; height: auto; display: block; }
+.d-hist text { font-family: var(--font-ui); font-size: 8px; fill: #8a9299; }
+.d-count { margin: 8px 0 0; line-height: 1.5; color: var(--ink-2, #b9c0c6); }
+.d-method { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.d-method summary { cursor: pointer; font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2, #b9c0c6); }
+.d-method ul { margin: 10px 0 0; padding-left: 16px; line-height: 1.55; color: var(--ink-2, #b9c0c6); }
+.d-method li { margin-bottom: 6px; }
+
+.d-hint { position: fixed; left: 28px; bottom: 24px; margin: 0; font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3, #7d858c); }
+
+@media (max-width: 720px) {
+    .d-head { left: 16px; top: 14px; }
+    .d-lede { display: none; }
+    .d-panel { right: 12px; left: 12px; bottom: 12px; width: auto; max-height: 46vh; }
+    .d-hint { display: none; }
+}
+
+/* a soft shade behind the heading so it reads over a bright photograph */
+.depth-page::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 240px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.5) 55%, transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+.d-head, .d-panel, .d-hint, #labels { z-index: 2; }
+
+/* on a phone the view takes the top of the screen and the panel the rest, so neither hides the other */
+@media (max-width: 720px) {
+    #stage, #labels { height: 54vh; bottom: auto; }
+    .depth-page::before { height: 120px; }
+}
+
+/* cloud labels sit under their cloud, without the star ring */
+.d-label.cloud { transform: translate(-50%, 0); text-align: center; }
+.d-label.cloud::before { display: none; }
+#side text { font-size: 7.5px; }

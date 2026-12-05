@@ -141,6 +141,21 @@ The rows themselves are built by `gallery.js` (they used to be left to flex-wrap
 what lets a pillar span several of them; `settings.grid.row_height` is the row height on a
 desktop and scales down on smaller screens.
 
+### The centrepiece
+
+One photo can open the grid as its centrepiece: set `layout.prominence` to `"centerpiece"`
+(the admin's *Size in the grid* control). It leads the curated order and stands in the middle
+of the first block, as tall as the block, with one to three rows of the photos that follow it
+on each side, every one of them whole. `gallery.js` (`centreFor`) solves the three widths in
+closed form and tries every way of setting the next few photos into the side rows; it keeps
+the arrangement that puts the centre near 58 % of the grid's width, the two sides near the
+same width and the rows even. Panoramas (2:1 and wider) are never squeezed into a side
+column or a band. Below 960 px, or when too few photos follow it, the centrepiece takes a
+full-width row of its own; on a phone it is simply first.
+
+Each showcase photo leads a share of the ordinary photos sized by what its block can use:
+about 5 for a centrepiece, 6 for a pillar and 8 for a round photo's band.
+
 ## Round photos
 
 A photo cropped to a circle and saved as a PNG with transparent corners is detected by the
@@ -276,7 +291,7 @@ side, 0 = hard edge, the default), `bottom_fade` (`none` by default, `short`, `l
       "zoom": { "max_edge": 6000, "upsample": 3 },   // optional: tile cap; enlargement over the camera (absent = from the solve)
       "rotate": 0,                             // 90 / 180 / 270 clockwise, applied by the build (file untouched)
       // layout.shape: "round" | "rect" overrides the detected shape (absent = automatic)
-      // layout.prominence: "showcase" | "normal" overrides the automatic choice (absent = automatic)
+      // layout.prominence: "showcase" | "centerpiece" | "normal" overrides the automatic choice (absent = automatic)
       // layout.trim: { "top": 0, "right": 0, "bottom": 1.5, "left": 2 } trims % of each edge on the site
       "acquisition": {
         "optics": "", "camera": "", "mount": "", "filters": "", "guiding": "", "software": "",

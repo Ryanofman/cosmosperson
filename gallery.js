@@ -533,23 +533,36 @@ function isShowcase(e) {
     const layout = e.layout || {};
     const mode = layout.prominence || 'auto';
     if (mode === 'normal') return false;
-    if (mode === 'showcase' || e.featured || layout.span >= 2) return true;
+    if (mode === 'showcase' || mode === 'centerpiece' || e.featured || layout.span >= 2) return true;
     if (!e.showcase) return false;
     return !!showcaseConfig().include_hero || e.id !== heroConfig().id;
+}
+
+// The centrepiece (layout.prominence "centerpiece") opens the grid: large in the middle of
+// the first block, with the photos that follow it stacked on both sides.
+function isCentre(e) {
+    return ((e.layout || {}).prominence || '') === 'centerpiece';
 }
 
 // Curated order leads with the showcase photos, each followed by its share of the others,
 // so every pillar has photos to stand beside at any screen width.
 function arrange(list) {
-    const big = list.filter(isShowcase);
+    const big = list.filter(isShowcase).sort((x, y) => isCentre(y) - isCentre(x));   // the centrepiece leads
     if (!big.length || filters.sort !== 'curated' || showcaseConfig().first === false) return list;
     const rest = list.filter(e => !isShowcase(e));
-    const share = Math.max(6, Math.ceil(rest.length / big.length));
+    // Each showcase photo leads a share of the others, sized by what its block can use: a
+    // centrepiece is flanked by a few, a pillar sets rows beside it, and a round photo needs
+    // a wider choice for the band that crosses it. The last one takes whatever remains.
+    const need = (b) => isCentre(b) ? 5 : b.shape === 'round' ? 8 : 6;
+    const total = big.reduce((t, b) => t + need(b), 0);
     const out = [];
-    // each showcase photo leads its share: a pillar sets them beside it, a round photo on the
-    // band that crosses it (its title plate keeps it apart from the block before)
-    big.forEach((b, i) => out.push(b, ...rest.slice(i * share, (i + 1) * share)));
-    out.push(...rest.slice(big.length * share));
+    let at = 0;
+    big.forEach((b, i) => {
+        const left = rest.length - at;
+        const n = i === big.length - 1 ? left : Math.min(left, Math.max(need(b), Math.round(rest.length * need(b) / total)));
+        out.push(b, ...rest.slice(at, at + n));
+        at += n;
+    });
     return out;
 }
 
@@ -690,7 +703,8 @@ function renderGrid() {
 function transitFor(e, cand, W, g, D) {
     const ar = (x) => x.width / x.height;
     const heroId = heroConfig().id;                    // the hero is already shown large at the top
-    const pool = cand.filter(x => x.id !== heroId && x.shape !== 'round').slice(0, 8);
+    // (a panorama needs width: it is never squeezed into the band)
+    const pool = cand.filter(x => x.id !== heroId && x.shape !== 'round' && ar(x) < 1.9).slice(0, 8);
     if (pool.length < 2) return null;
     const R = D / 2, gap = 2 * g, xin = R + gap;
 
@@ -724,7 +738,7 @@ function transitFor(e, cand, W, g, D) {
         const L = place(left, sol.wL), Rt = place(right, sol.wR);
         const mean = (sol.Hb - (rowsPerSide - 1) * g) / rowsPerSide;
         if (mean < 150) return null;                    // the band's photos must not shrink to thumbnails
-        if (heights.some(h => h < 0.62 * mean || h > 1.5 * mean)) return null;
+        if (heights.some(h => h < Math.max(140, 0.62 * mean) || h > 1.5 * mean)) return null;
         if ([...L, ...Rt].some(r => r.items.some(x => ar(x) * r.h < 130))) return null;   // no slivers
         const spread = Math.max(...heights) / Math.min(...heights);
         const photos = [...L, ...Rt].reduce((t, r) => t + r.items.length, 0);
@@ -770,6 +784,73 @@ function transitFor(e, cand, W, g, D) {
             consider(evaluate([rows[0], rows[1]], [rows[2], rows[3]], 2));
             consider(evaluate([rows[0], rows[2]], [rows[1], rows[3]], 2));
         }));
+    }
+    return best;
+}
+
+/* Centrepiece planner. The photo stands in the middle of the block, as tall as the block,
+   with one to three rows of the following photos on each side; every photo is whole. With
+   the centre a·H wide (a = its aspect ratio) and each side's height linear in its width
+   (H = A·w + c, as in the transit planner), the three widths must fill the grid:
+       wL + a·H + wR + 2g = W
+   which gives H in closed form. Every way of setting the next few photos into side rows is
+   tried; the winner keeps the centre near its target share of the width, the two sides near
+   the same width (so the photo really is in the middle) and the rows even. */
+function centreFor(e, cand, W, g, Hmax) {
+    const ar = (x) => x.width / x.height;
+    const a = ar(e);
+    const heroId = heroConfig().id;
+    // (a panorama needs width: it is never squeezed into a side column)
+    const pool = cand.filter(x => x.id !== heroId && x.shape !== 'round' && !isShowcase(x) && ar(x) < 1.9).slice(0, 8);
+    if (pool.length < 2) return null;
+    const TARGET = 0.58;
+    const row = (items) => ({ items, S: items.reduce((t, x) => t + ar(x), 0) });
+    const lin = (rows) => {
+        let A = 0, c = (rows.length - 1) * g;
+        rows.forEach(r => { A += 1 / r.S; c -= (r.items.length - 1) * g / r.S; });
+        return { A, c };
+    };
+    const evaluate = (left, right) => {
+        const L = lin(left), R = lin(right);
+        const H = (W - 2 * g + L.c / L.A + R.c / R.A) / (1 / L.A + 1 / R.A + a);
+        if (!(H > 0) || H > Hmax) return null;
+        const wL = (H - L.c) / L.A, wR = (H - R.c) / R.A, p = a * H;
+        const share = p / W;
+        if (wL < 150 || wR < 150 || share < 0.42 || share > 0.68) return null;
+        const heights = [];
+        const place = (rows, w) => rows.map(r => {
+            const h = (w - (r.items.length - 1) * g) / r.S;
+            heights.push(h);
+            return { items: r.items, h };
+        });
+        const Lr = place(left, wL), Rr = place(right, wR);
+        if (heights.some(h => h < 140)) return null;                                   // no thumbnails
+        if ([...Lr, ...Rr].some(r => r.items.some(x => ar(x) * r.h < 130))) return null;   // no slivers
+        const spread = Math.max(...heights) / Math.min(...heights);
+        const used = [...Lr, ...Rr].flatMap(r => r.items);
+        const score = 3 * Math.abs(share - TARGET) + 4 * Math.abs(wL - wR) / W + 0.5 * (spread - 1) - 0.02 * used.length;
+        return { type: 'centre', item: e, p, H, wL, wR, left: Lr, right: Rr, used, score };
+    };
+
+    let best = null;
+    const consider = (b) => { if (b && (!best || b.score < best.score)) best = b; };
+    const orders = [pool, pool.slice().sort((x, y) => ar(y) - ar(x)), pool.slice().sort((x, y) => ar(x) - ar(y))];
+    for (let kL = 1; kL <= 3; kL++) for (let kR = 1; kR <= 3; kR++) {
+        const k = kL + kR;
+        for (let mask = 0; mask < (1 << k); mask++) {          // each row holds one photo or two
+            const sizes = Array.from({ length: k }, (_, i) => (mask >> i & 1) + 1);
+            const total = sizes.reduce((t, x) => t + x, 0);
+            orders.forEach(order => {
+                if (total > order.length) return;
+                let at = 0;
+                const rows = sizes.map(n => { const r = row(order.slice(at, at + n)); at += n; return r; });
+                consider(evaluate(rows.slice(0, kL), rows.slice(kL)));
+                if (Math.abs(kL - kR) <= 1) {                  // or dealt out left, right, left ...
+                    const l = rows.filter((_, i) => i % 2 === (kL >= kR ? 0 : 1)), r = rows.filter(x => !l.includes(x));
+                    if (l.length === kL) consider(evaluate(l, r));
+                }
+            });
+        }
     }
     return best;
 }
@@ -869,6 +950,21 @@ function computeBlocks(list, W, g, h) {
         while (j < n && !isShowcase(items[j])) j++;
         const cand = items.slice(i + 1, j);        // the ordinary photos that follow, up to the next showcase
         const a = ar(e);
+
+        if (isCentre(e) && e.shape !== 'round') {
+            const c = W >= 960 ? centreFor(e, cand, W, g, H0max) : null;
+            if (c) {
+                blocks.push(c);
+                const taken = new Set(c.used.map(x => x.id));
+                items.splice(i + 1, cand.length, ...cand.filter(x => !taken.has(x.id)));
+                n = items.length;
+            } else {
+                // too narrow, or too few photos to flank it: the full width to itself
+                blocks.push({ type: 'row', items: [e], capped: false, height: h });
+            }
+            i += 1;
+            continue;
+        }
 
         if (e.shape === 'round') {
             const d = Math.min(W * (W < 900 ? 0.92 : 0.58), window.innerHeight * 0.8, 1000);
@@ -1005,6 +1101,23 @@ function layoutGrid() {
         computeBlocks(shown, W, g, h).forEach(b => {
             if (b.type === 'row') { frag.appendChild(makeRow(b.items, b.capped, b.height, b.center)); return; }
             if (b.type === 'transit') { frag.appendChild(renderTransit(b, W, g, cardOf, div)); return; }
+            if (b.type === 'centre') {
+                // left rows | the photo | right rows; the right side takes whatever width is left,
+                // so rounding never opens a gap
+                const block = div('g-block g-centre');
+                block.style.setProperty('--p', b.p.toFixed(2) + 'px');
+                const sideOf = (rows, w) => {
+                    const el = div('g-side');
+                    if (w) el.style.flex = `0 0 ${w.toFixed(2)}px`;
+                    rows.forEach(r => el.appendChild(makeRow(r.items, false, 0, false)));
+                    return el;
+                };
+                const centre = cardOf(b.item);
+                centre.classList.add('pillar');
+                block.append(sideOf(b.left, b.wL), centre, sideOf(b.right, 0));
+                frag.appendChild(block);
+                return;
+            }
             if (b.type === 'moment') {
                 const m = div('g-moment');
                 const c = cardOf(b.item);

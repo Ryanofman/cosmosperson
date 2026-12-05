@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-11-22T07:24:55Z",
+  "updated": "2026-12-05T09:21:56Z",
   "settings": {
     "hero": {
       "id": "milky-way",
@@ -101,7 +101,7 @@
       "type": "Emission Nebula",
       "category": "nebulae",
       "constellation": "Cepheus",
-      "distance": "≈ 7,200 light-years",
+      "distance": "≈ 8,500 light-years",
       "description": "An open star cluster carving shapes into the cloud it was born from. With a little imagination there's a wizard in there — pointy hat and all.",
       "skyTarget": "NGC 7380",
       "visible": true,
@@ -350,7 +350,7 @@
       "type": "Emission Nebula",
       "category": "nebulae",
       "constellation": "Perseus",
-      "distance": "≈ 1,000 light-years",
+      "distance": "≈ 1,500 light-years",
       "description": "A hundred-light-year ribbon of hydrogen, glowing under UV light from the star Menkib. Named for its shape, not its weather.",
       "skyTarget": "NGC 1499",
       "visible": true,
@@ -2266,7 +2266,7 @@
       "type": "Dark Nebula",
       "category": "nebulae",
       "constellation": "Orion",
-      "distance": "≈ 1,400 light-years",
+      "distance": "≈ 1,300 light-years",
       "description": "Probably the most famous silhouette in the sky: a pillar of cold dust a light-year tall, backlit by glowing hydrogen.",
       "skyTarget": "IC 434",
       "visible": true,
@@ -3345,7 +3345,7 @@
       "type": "Emission Nebula",
       "category": "nebulae",
       "constellation": "Serpens",
-      "distance": "≈ 7,000 light-years",
+      "distance": "≈ 5,600 light-years",
       "skyTarget": "M16",
       "palette": "SHO",
       "description": "The Pillars of Creation and the Spire rise from a cavern of ionised gas, mapped in the Hubble palette.",
@@ -3948,7 +3948,7 @@
       "type": "Emission Nebula",
       "category": "nebulae",
       "constellation": "Cepheus",
-      "distance": "≈ 2,400 light-years",
+      "distance": "≈ 3,000 light-years",
       "skyTarget": "IC1396",
       "description": "",
       "acquisition": {
@@ -6586,7 +6586,7 @@
       "type": "Spiral Galaxy",
       "category": "galaxies",
       "constellation": "Camelopardalis",
-      "distance": "≈ 8 million light-years",
+      "distance": "≈ 10 million light-years",
       "skyTarget": "NGC2403",
       "description": "",
       "acquisition": {
@@ -6835,6 +6835,336 @@
         "upsample": 2,
         "auto": true,
         "max_width": 2673
+      }
+    },
+    {
+      "id": "andromeda",
+      "title": "The Andromeda Galaxy",
+      "catalog": "Messier 31",
+      "type": "Spiral Galaxy",
+      "category": "galaxies",
+      "constellation": "Andromeda",
+      "distance": "≈ 2.5 million light-years",
+      "skyTarget": "M31",
+      "description": "",
+      "layout": {
+        "span": 1,
+        "focal": [
+          0.5,
+          0.5
+        ],
+        "prominence": "centerpiece"
+      },
+      "acquisition": {
+        "optics": "",
+        "camera": "",
+        "mount": "",
+        "filters": "",
+        "guiding": "",
+        "software": "",
+        "location": "",
+        "bortle": "",
+        "integration": "",
+        "subs": [],
+        "nights": [],
+        "conditions": {
+          "seeing": "",
+          "transparency": ""
+        },
+        "notes": ""
+      },
+      "subtitle": "",
+      "story": "",
+      "alt": "",
+      "tags": [],
+      "collections": [],
+      "featured": false,
+      "palette": "",
+      "date": "",
+      "licence": "",
+      "badges": [],
+      "visible": true,
+      "versions": [],
+      "source": "9a736343731d9e04:0",
+      "original": "gallery/M31_2xUpsampled_RedcatStunner.jpg",
+      "width": 12040,
+      "height": 8032,
+      "placeholder": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAQABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDjangtZZ0Z1GI0+8x6CoB15qzLeyPCIFwsK/wj19aAK568UUlFAH//2Q==",
+      "color": "#070707",
+      "shape": "rect",
+      "srcset": [
+        {
+          "src": "gallery/_web/andromeda-640.jpg",
+          "w": 640
+        },
+        {
+          "src": "gallery/_web/andromeda-1024.jpg",
+          "w": 1024
+        },
+        {
+          "src": "gallery/_web/andromeda-1600.jpg",
+          "w": 1600
+        },
+        {
+          "src": "gallery/_web/andromeda-2400.jpg",
+          "w": 2400
+        },
+        {
+          "src": "gallery/_web/andromeda-3200.jpg",
+          "w": 3200
+        },
+        {
+          "src": "gallery/_web/andromeda-5120.jpg",
+          "w": 5120
+        }
+      ],
+      "sources": {
+        "avif": [
+          {
+            "src": "gallery/_web/andromeda-640.avif",
+            "w": 640,
+            "h": 427,
+            "bytes": 46299
+          },
+          {
+            "src": "gallery/_web/andromeda-1024.avif",
+            "w": 1024,
+            "h": 683,
+            "bytes": 99373
+          },
+          {
+            "src": "gallery/_web/andromeda-1600.avif",
+            "w": 1600,
+            "h": 1067,
+            "bytes": 184361
+          },
+          {
+            "src": "gallery/_web/andromeda-2400.avif",
+            "w": 2400,
+            "h": 1601,
+            "bytes": 326033
+          },
+          {
+            "src": "gallery/_web/andromeda-3200.avif",
+            "w": 3200,
+            "h": 2135,
+            "bytes": 487083
+          },
+          {
+            "src": "gallery/_web/andromeda-5120.avif",
+            "w": 5120,
+            "h": 3416,
+            "bytes": 904922
+          }
+        ],
+        "jpg": [
+          {
+            "src": "gallery/_web/andromeda-640.jpg",
+            "w": 640,
+            "h": 427,
+            "bytes": 63798
+          },
+          {
+            "src": "gallery/_web/andromeda-1024.jpg",
+            "w": 1024,
+            "h": 683,
+            "bytes": 175097
+          },
+          {
+            "src": "gallery/_web/andromeda-1600.jpg",
+            "w": 1600,
+            "h": 1067,
+            "bytes": 401026
+          },
+          {
+            "src": "gallery/_web/andromeda-2400.jpg",
+            "w": 2400,
+            "h": 1601,
+            "bytes": 736491
+          },
+          {
+            "src": "gallery/_web/andromeda-3200.jpg",
+            "w": 3200,
+            "h": 2135,
+            "bytes": 1046074
+          },
+          {
+            "src": "gallery/_web/andromeda-5120.jpg",
+            "w": 5120,
+            "h": 3416,
+            "bytes": 1729412
+          }
+        ]
+      },
+      "tiles": {
+        "main": {
+          "dzi": "tiles/andromeda/main.dzi",
+          "files": "tiles/andromeda/main_files/",
+          "width": 6000,
+          "height": 4003,
+          "tile_size": 256,
+          "overlap": 1,
+          "format": "webp",
+          "levels": 14,
+          "tiles": 521,
+          "bytes": 2154418,
+          "signature": "9a736343731d9e04:0:6000:256:1:webp:88"
+        }
+      },
+      "integration_seconds": 0,
+      "year": "",
+      "downloads": [
+        {
+          "label": "Full resolution JPEG",
+          "url": "gallery/M31_2xUpsampled_RedcatStunner.jpg",
+          "width": 12040,
+          "height": 8032,
+          "bytes": 3218212
+        },
+        {
+          "label": "Extra large JPEG",
+          "url": "gallery/_web/andromeda-5120.jpg",
+          "width": 5120,
+          "height": 3416,
+          "bytes": 1729412
+        },
+        {
+          "label": "Large JPEG",
+          "url": "gallery/_web/andromeda-3200.jpg",
+          "width": 3200,
+          "height": 2135,
+          "bytes": 1046074
+        },
+        {
+          "label": "Medium JPEG",
+          "url": "gallery/_web/andromeda-1600.jpg",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 401026
+        }
+      ],
+      "solve": {
+        "status": "solved",
+        "solved_at": "2026-12-05",
+        "service": "nova.astrometry.net",
+        "submission": 16649305,
+        "job": 17484911,
+        "image": {
+          "src": "gallery/_web/andromeda-1600.jpg",
+          "w": 1600,
+          "h": 1067
+        },
+        "ra": 10.718332,
+        "dec": 41.265288,
+        "radius": 2.8738,
+        "pixscale": 1.42978,
+        "orientation": 272.382,
+        "parity": 1.0,
+        "fov": [
+          4.7818,
+          3.18887
+        ],
+        "objects": [
+          "NGC 205",
+          "M 110",
+          "NGC 221",
+          "M 32",
+          "NGC 224",
+          "M 31",
+          "Andromeda Galaxy",
+          "The star ν And",
+          "35 And",
+          "The star 32 And"
+        ],
+        "annotations": [
+          {
+            "names": [
+              "NGC 206"
+            ],
+            "type": "ngc",
+            "x": 4760,
+            "y": 5203,
+            "r": 0
+          },
+          {
+            "names": [
+              "NGC 205"
+            ],
+            "type": "ngc",
+            "x": 7161,
+            "y": 5125,
+            "r": 340
+          },
+          {
+            "names": [
+              "NGC 221"
+            ],
+            "type": "ngc",
+            "x": 5016,
+            "y": 4158,
+            "r": 162
+          },
+          {
+            "names": [
+              "NGC 224"
+            ],
+            "type": "ngc",
+            "x": 6038,
+            "y": 4080,
+            "r": 3731
+          },
+          {
+            "names": [
+              "ν And / 35 And"
+            ],
+            "type": "bright",
+            "x": 5399,
+            "y": 783,
+            "r": 0
+          },
+          {
+            "names": [
+              "32 And"
+            ],
+            "type": "bright",
+            "x": 1496,
+            "y": 5117,
+            "r": 0
+          }
+        ],
+        "wcs": {
+          "width": 1600,
+          "height": 1067,
+          "crpix": [
+            882.03318278,
+            211.841603597
+          ],
+          "crval": [
+            11.9955144097,
+            41.553781333
+          ],
+          "cd": [
+            [
+              -0.000124134213459,
+              -0.00301156076367
+            ],
+            [
+              0.00296074684206,
+              -0.000124283201223
+            ]
+          ],
+          "flip_y": false
+        }
+      },
+      "sky_area": 15.249,
+      "showcase": true,
+      "detail": {
+        "upsample": 2,
+        "auto": false,
+        "max_width": 9030
+      },
+      "zoom": {
+        "upsample": 2
       }
     }
   ]

@@ -326,8 +326,8 @@
         else if (isNew) flags.appendChild(chip('new', 'New'));
         else if (!built) flags.appendChild(chip('new', 'Building'));
         const prominence = (entry.layout && entry.layout.prominence) || 'auto';
-        if (prominence !== 'normal' && (entry.showcase || prominence === 'showcase' || entry.featured)) {
-            flags.appendChild(chip('hero', 'Showcase'));
+        if (prominence !== 'normal' && (entry.showcase || prominence === 'showcase' || prominence === 'centerpiece' || entry.featured)) {
+            flags.appendChild(chip('hero', prominence === 'centerpiece' ? 'Centerpiece' : 'Showcase'));
         }
         if (isHero) flags.appendChild(chip('hero', 'Hero'));
         flags.appendChild(flagBtn(
@@ -592,6 +592,7 @@
         [
             ['auto', 'Automatic — wide fields are showcased' + area],
             ['showcase', 'Showcase — always large'],
+            ['centerpiece', 'Centerpiece — large, in the middle of the opening block'],
             ['normal', 'Normal — never large']
         ].forEach(([val, label]) => {
             const o = document.createElement('option');

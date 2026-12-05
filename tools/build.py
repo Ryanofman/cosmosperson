@@ -192,6 +192,19 @@ KNOWN_ORIGINALS = {
         "skyTarget": "VEIL",
         "description": "",
     },
+    "M31_2xUpsampled_RedcatStunner.jpg": {
+        "id": "andromeda",
+        "title": "The Andromeda Galaxy",
+        "catalog": "Messier 31",
+        "type": "Spiral Galaxy",
+        "category": "galaxies",
+        "constellation": "Andromeda",
+        "distance": "≈ 2.5 million light-years",
+        "skyTarget": "M31",
+        "description": "",
+        "layout": {"span": 1, "focal": [0.5, 0.5], "prominence": "centerpiece"},
+        "zoom": {"upsample": 2},        # 2x export; its scale (1.43"/px) matches neither native scale
+    },
     "2403_2xupsampled_Saturated_DarkerForSite.jpg": {
         "id": "ngc-2403",
         "title": "NGC 2403",
@@ -199,7 +212,7 @@ KNOWN_ORIGINALS = {
         "type": "Spiral Galaxy",
         "category": "galaxies",
         "constellation": "Camelopardalis",
-        "distance": "≈ 8 million light-years",
+        "distance": "≈ 10 million light-years",
         "skyTarget": "NGC2403",
         "description": "",
     },
@@ -233,7 +246,7 @@ KNOWN_ORIGINALS = {
         "type": "Emission Nebula",
         "category": "nebulae",
         "constellation": "Cepheus",
-        "distance": "≈ 2,400 light-years",
+        "distance": "≈ 3,000 light-years",
         "skyTarget": "IC1396",
         "description": "",
     },
@@ -255,7 +268,7 @@ KNOWN_ORIGINALS = {
         "type": "Emission Nebula",
         "category": "nebulae",
         "constellation": "Serpens",
-        "distance": "≈ 7,000 light-years",
+        "distance": "≈ 5,600 light-years",
         "skyTarget": "M16",
         "palette": "SHO",
         "description": "The Pillars of Creation and the Spire rise from a cavern of ionised gas, mapped in the Hubble palette.",
@@ -784,7 +797,8 @@ def assign_prominence(images: list, settings: dict) -> bool:
         else:
             e["sky_area"] = area
         mode = str((e.get("layout") or {}).get("prominence") or "auto").lower()
-        show = mode == "showcase" or (mode == "auto" and area is not None and area >= threshold)
+        # "centerpiece" is a showcase photo that also opens the grid, in the middle of its block
+        show = mode in ("showcase", "centerpiece") or (mode == "auto" and area is not None and area >= threshold)
         if bool(e.get("showcase")) != show:
             changed = True
         e["showcase"] = show

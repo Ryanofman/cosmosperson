@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-05T09:21:56Z",
+  "updated": "2026-12-22T08:30:01Z",
   "settings": {
     "hero": {
       "id": "milky-way",
@@ -2271,10 +2271,10 @@
       "skyTarget": "IC 434",
       "visible": true,
       "original": "gallery/IC434_Original_Finalized_2xUpsampled.jpg",
-      "width": 3942,
-      "height": 2292,
-      "placeholder": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAOABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDn4EhWxllkWTzMgLjGAfeoN8RX5gQfpTGmZolQ4IXoe9R5OMZ4FLcq9tiXYMcMDRUYopkn/9k=",
-      "color": "#140f0f",
+      "width": 10392,
+      "height": 8856,
+      "placeholder": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAUABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDjhknA605kKHDCrFg9qiTNcqS4X939aYbtiiLtDADndzzSLSjbVleilYhjkDFFMhjaKKKAFooooA//2Q==",
+      "color": "#0c0506",
       "srcset": [
         {
           "src": "gallery/_web/horsehead-640.jpg",
@@ -2337,64 +2337,64 @@
           {
             "src": "gallery/_web/horsehead-640.avif",
             "w": 640,
-            "h": 372,
-            "bytes": 16132
+            "h": 545,
+            "bytes": 38466
           },
           {
             "src": "gallery/_web/horsehead-1024.avif",
             "w": 1024,
-            "h": 595,
-            "bytes": 38454
+            "h": 873,
+            "bytes": 73989
           },
           {
             "src": "gallery/_web/horsehead-1600.avif",
             "w": 1600,
-            "h": 930,
-            "bytes": 89728
+            "h": 1364,
+            "bytes": 146411
           },
           {
             "src": "gallery/_web/horsehead-2400.avif",
             "w": 2400,
-            "h": 1395,
-            "bytes": 175792
+            "h": 2045,
+            "bytes": 235594
           },
           {
             "src": "gallery/_web/horsehead-3200.avif",
             "w": 3200,
-            "h": 1861,
-            "bytes": 263957
+            "h": 2727,
+            "bytes": 324629
           }
         ],
         "jpg": [
           {
             "src": "gallery/_web/horsehead-640.jpg",
             "w": 640,
-            "h": 372,
-            "bytes": 36147
+            "h": 545,
+            "bytes": 74134
           },
           {
             "src": "gallery/_web/horsehead-1024.jpg",
             "w": 1024,
-            "h": 595,
-            "bytes": 90749
+            "h": 873,
+            "bytes": 148368
           },
           {
             "src": "gallery/_web/horsehead-1600.jpg",
             "w": 1600,
-            "h": 930,
-            "bytes": 210989
+            "h": 1364,
+            "bytes": 263370
           },
           {
             "src": "gallery/_web/horsehead-2400.jpg",
             "w": 2400,
-            "h": 1395,
-            "bytes": 427597
+            "h": 2045,
+            "bytes": 451898
           },
           {
             "src": "gallery/_web/horsehead-3200.jpg",
             "w": 3200,
-            "h": 1861,
-            "bytes": 675392
+            "h": 2727,
+            "bytes": 679756
           }
         ]
       },
@@ -2404,23 +2404,23 @@
         {
           "label": "Full resolution JPEG",
           "url": "gallery/IC434_Original_Finalized_2xUpsampled.jpg",
-          "width": 3942,
-          "height": 2292,
-          "bytes": 502695
+          "width": 10392,
+          "height": 8856,
+          "bytes": 2777045
         },
         {
           "label": "Large JPEG",
           "url": "gallery/_web/horsehead-3200.jpg",
           "width": 3200,
-          "height": 1861,
-          "bytes": 675392
+          "height": 2727,
+          "bytes": 679756
         },
         {
           "label": "Medium JPEG",
           "url": "gallery/_web/horsehead-1600.jpg",
           "width": 1600,
-          "height": 930,
-          "bytes": 210989
+          "height": 1364,
+          "bytes": 263370
         }
       ],
       "versions": [],
@@ -2428,47 +2428,52 @@
         "main": {
           "dzi": "tiles/horsehead/main.dzi",
           "files": "tiles/horsehead/main_files/",
-          "width": 3942,
-          "height": 2292,
+          "width": 6000,
+          "height": 5113,
           "tile_size": 256,
           "overlap": 1,
           "format": "webp",
-          "levels": 13,
-          "tiles": 209,
-          "bytes": 632096,
-          "signature": "c7f32b7e7c6d17fc:0:6000:256:1:webp:88"
+          "levels": 14,
+          "tiles": 652,
+          "bytes": 1462958,
+          "signature": "543809c12b9147da:0:6000:256:1:webp:88"
         }
       },
-      "source": "c7f32b7e7c6d17fc:0",
+      "source": "543809c12b9147da:0",
       "solve": {
         "status": "solved",
-        "solved_at": "2026-10-31",
+        "solved_at": "2026-12-22",
         "service": "nova.astrometry.net",
-        "submission": 16380202,
-        "job": 17215848,
+        "submission": 16691006,
+        "job": 17527083,
         "image": {
           "src": "gallery/_web/horsehead-1600.jpg",
           "w": 1600,
-          "h": 930
+          "h": 1364
         },
-        "ra": 85.348427,
-        "dec": -2.303492,
-        "radius": 0.7522,
-        "pixscale": 1.18786,
-        "orientation": 89.242,
+        "ra": 85.259534,
+        "dec": -2.401354,
+        "radius": 1.4601,
+        "pixscale": 0.76986,
+        "orientation": 87.777,
         "parity": 1.0,
         "fov": [
-          1.30071,
-          0.75604
+          2.22232,
+          1.89452
         ],
         "objects": [
           "IC 434",
           "NGC 2024",
+          "IC 431",
+          "IC 432",
           "NGC 2023",
+          "IC 435",
           "Flame Nebula",
           "Orion B",
           "The star Alnitak (ζ Ori",
-          "50 Ori)"
+          "50 Ori)",
+          "The star σ Ori",
+          "48 Ori"
         ],
         "annotations": [
           {
@@ -2476,27 +2481,54 @@
               "NGC 2023"
             ],
             "type": "ngc",
-            "x": 1834,
-            "y": 1331,
-            "r": 253
+            "x": 4507,
+            "y": 5110,
+            "r": 390
           },
           {
             "names": [
               "NGC 2024"
             ],
             "type": "ngc",
-            "x": 612,
-            "y": 1369,
-            "r": 758
+            "x": 2623,
+            "y": 5119,
+            "r": 1169
+          },
+          {
+            "names": [
+              "IC 431"
+            ],
+            "type": "ic",
+            "x": 852,
+            "y": 3324,
+            "r": 312
+          },
+          {
+            "names": [
+              "IC 432"
+            ],
+            "type": "ic",
+            "x": 1027,
+            "y": 4149,
+            "r": 390
           },
           {
             "names": [
               "IC 434"
             ],
             "type": "ic",
-            "x": 2431,
-            "y": 866,
-            "r": 2273
+            "x": 5445,
+            "y": 4415,
+            "r": 3507
+          },
+          {
+            "names": [
+              "IC 435"
+            ],
+            "type": "ic",
+            "x": 4695,
+            "y": 6719,
+            "r": 155
           },
           {
             "names": [
@@ -2504,42 +2536,51 @@
               "Alnitak"
             ],
             "type": "bright",
-            "x": 885,
-            "y": 652,
+            "x": 3069,
+            "y": 4024,
+            "r": 0
+          },
+          {
+            "names": [
+              "σ Ori / 48 Ori"
+            ],
+            "type": "bright",
+            "x": 6231,
+            "y": 1794,
             "r": 0
           }
         ],
         "wcs": {
           "width": 1600,
-          "height": 930,
+          "height": 1364,
           "crpix": [
-            1186.31025696,
-            324.460887909
+            623.321979523,
+            766.923873901
           ],
           "crval": [
-            85.2297188361,
-            -2.6156316671
+            85.3862637716,
+            -2.15993984377
           ],
           "cd": [
             [
-              -1.03722154034e-05,
-              0.000812630341303
+              -5.35631256146e-05,
+              0.00138739667363
             ],
             [
-              -0.000813113020745,
-              -1.11272171153e-05
+              -0.00138840745104,
+              -5.41742726886e-05
             ]
           ],
           "flip_y": false
         }
       },
-      "sky_area": 0.983,
+      "sky_area": 4.21,
       "showcase": false,
       "shape": "rect",
       "detail": {
-        "upsample": 2,
+        "upsample": 4,
         "auto": true,
-        "max_width": 2956
+        "max_width": 3897
       }
     },
     {

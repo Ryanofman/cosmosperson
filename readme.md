@@ -156,6 +156,16 @@ full-width row of its own; on a phone it is simply first.
 Each showcase photo leads a share of the ordinary photos sized by what its block can use:
 about 5 for a centrepiece, 6 for a pillar and 8 for a round photo's band.
 
+### Twin pillars
+
+Two tall showcase photos that follow one another in the curated order share one block: a
+pillar at each end, both as tall as the block, with one to four rows of the photos that follow
+between them (`pairFor` in `gallery.js`, solved in closed form like the centrepiece). The pair
+leads one share of about 5 photos, so several large photos do not use up the ordinary ones a
+round photo's band needs further down. A second photo of the same object (one that shares a
+catalogue name with either pillar) is kept out of the block and joins the rows after it. Below
+960 px each pillar takes half of the following photos and stands beside its own rows.
+
 ## Round photos
 
 A photo cropped to a circle and saved as a PNG with transparent corners is detected by the

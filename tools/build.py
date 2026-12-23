@@ -205,6 +205,19 @@ KNOWN_ORIGINALS = {
         "layout": {"span": 1, "focal": [0.5, 0.5], "prominence": "centerpiece"},
         "zoom": {"upsample": 2},        # 2x export; its scale (1.43"/px) matches neither native scale
     },
+    "M42_Dusty_2xpsampled_Cropped.jpg": {
+        "id": "orion",
+        "title": "The Orion Nebula",
+        "catalog": "Messier 42 · Messier 43 · NGC 1977",
+        "type": "Emission Nebula",
+        "category": "nebulae",
+        "constellation": "Orion",
+        "distance": "≈ 1,300 light-years",
+        "skyTarget": "M42",
+        "description": "",
+        # 5.4 sq deg, just under the automatic showcase area; shown large by choice
+        "layout": {"span": 1, "focal": [0.5, 0.5], "prominence": "showcase"},
+    },
     "2403_2xupsampled_Saturated_DarkerForSite.jpg": {
         "id": "ngc-2403",
         "title": "NGC 2403",

@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-22T08:30:01Z",
+  "updated": "2026-12-23T09:23:39Z",
   "settings": {
     "hero": {
       "id": "milky-way",
@@ -5943,6 +5943,464 @@
         "upsample": 4,
         "auto": true,
         "max_width": 1372
+      }
+    },
+    {
+      "id": "orion",
+      "title": "The Orion Nebula",
+      "catalog": "Messier 42 · Messier 43 · NGC 1977",
+      "type": "Emission Nebula",
+      "category": "nebulae",
+      "constellation": "Orion",
+      "distance": "≈ 1,300 light-years",
+      "skyTarget": "M42",
+      "description": "",
+      "acquisition": {
+        "optics": "",
+        "camera": "",
+        "mount": "",
+        "filters": "",
+        "guiding": "",
+        "software": "",
+        "location": "",
+        "bortle": "",
+        "integration": "",
+        "subs": [],
+        "nights": [],
+        "conditions": {
+          "seeing": "",
+          "transparency": ""
+        },
+        "notes": ""
+      },
+      "subtitle": "",
+      "story": "",
+      "alt": "",
+      "tags": [],
+      "collections": [],
+      "featured": false,
+      "palette": "",
+      "date": "",
+      "licence": "",
+      "badges": [],
+      "layout": {
+        "span": 1,
+        "focal": [
+          0.5,
+          0.5
+        ],
+        "prominence": "showcase"
+      },
+      "visible": true,
+      "versions": [],
+      "source": "eb3852c568481ada:0",
+      "original": "gallery/M42_Dusty_2xpsampled_Cropped.jpg",
+      "width": 4540,
+      "height": 6470,
+      "placeholder": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAYABEDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDloITPIEHUnvS3EPkTNGWBK9wc1PpiwteRi4zszyB3qfWI7USZs12KTyDT6FW0MzNFG2ikSKCV5HagsWOSSaKKADB9KKKKAP/Z",
+      "color": "#191318",
+      "shape": "rect",
+      "srcset": [
+        {
+          "src": "gallery/_web/orion-640.jpg",
+          "w": 449
+        },
+        {
+          "src": "gallery/_web/orion-1024.jpg",
+          "w": 719
+        },
+        {
+          "src": "gallery/_web/orion-1600.jpg",
+          "w": 1123
+        },
+        {
+          "src": "gallery/_web/orion-2400.jpg",
+          "w": 1684
+        },
+        {
+          "src": "gallery/_web/orion-3200.jpg",
+          "w": 2245
+        },
+        {
+          "src": "gallery/_web/orion-5120.jpg",
+          "w": 3593
+        }
+      ],
+      "sources": {
+        "avif": [
+          {
+            "src": "gallery/_web/orion-640.avif",
+            "w": 449,
+            "h": 640,
+            "bytes": 30976
+          },
+          {
+            "src": "gallery/_web/orion-1024.avif",
+            "w": 719,
+            "h": 1024,
+            "bytes": 56987
+          },
+          {
+            "src": "gallery/_web/orion-1600.avif",
+            "w": 1123,
+            "h": 1600,
+            "bytes": 96541
+          },
+          {
+            "src": "gallery/_web/orion-2400.avif",
+            "w": 1684,
+            "h": 2400,
+            "bytes": 157634
+          },
+          {
+            "src": "gallery/_web/orion-3200.avif",
+            "w": 2245,
+            "h": 3200,
+            "bytes": 232329
+          },
+          {
+            "src": "gallery/_web/orion-5120.avif",
+            "w": 3593,
+            "h": 5120,
+            "bytes": 468121
+          }
+        ],
+        "jpg": [
+          {
+            "src": "gallery/_web/orion-640.jpg",
+            "w": 449,
+            "h": 640,
+            "bytes": 49945
+          },
+          {
+            "src": "gallery/_web/orion-1024.jpg",
+            "w": 719,
+            "h": 1024,
+            "bytes": 107754
+          },
+          {
+            "src": "gallery/_web/orion-1600.jpg",
+            "w": 1123,
+            "h": 1600,
+            "bytes": 207806
+          },
+          {
+            "src": "gallery/_web/orion-2400.jpg",
+            "w": 1684,
+            "h": 2400,
+            "bytes": 376998
+          },
+          {
+            "src": "gallery/_web/orion-3200.jpg",
+            "w": 2245,
+            "h": 3200,
+            "bytes": 586386
+          },
+          {
+            "src": "gallery/_web/orion-5120.jpg",
+            "w": 3593,
+            "h": 5120,
+            "bytes": 1266587
+          }
+        ]
+      },
+      "tiles": {
+        "main": {
+          "dzi": "tiles/orion/main.dzi",
+          "files": "tiles/orion/main_files/",
+          "width": 4210,
+          "height": 6000,
+          "tile_size": 256,
+          "overlap": 1,
+          "format": "webp",
+          "levels": 14,
+          "tiles": 568,
+          "bytes": 1137310,
+          "signature": "eb3852c568481ada:0:6000:256:1:webp:88"
+        }
+      },
+      "integration_seconds": 0,
+      "year": "",
+      "downloads": [
+        {
+          "label": "Full resolution JPEG",
+          "url": "gallery/M42_Dusty_2xpsampled_Cropped.jpg",
+          "width": 4540,
+          "height": 6470,
+          "bytes": 1131722
+        },
+        {
+          "label": "Extra large JPEG",
+          "url": "gallery/_web/orion-5120.jpg",
+          "width": 3593,
+          "height": 5120,
+          "bytes": 1266587
+        },
+        {
+          "label": "Large JPEG",
+          "url": "gallery/_web/orion-3200.jpg",
+          "width": 2245,
+          "height": 3200,
+          "bytes": 586386
+        },
+        {
+          "label": "Medium JPEG",
+          "url": "gallery/_web/orion-1600.jpg",
+          "width": 1123,
+          "height": 1600,
+          "bytes": 207806
+        }
+      ],
+      "solve": {
+        "status": "solved",
+        "solved_at": "2026-12-23",
+        "service": "nova.astrometry.net",
+        "submission": 16695390,
+        "job": 17531623,
+        "image": {
+          "src": "gallery/_web/orion-1600.jpg",
+          "w": 1123,
+          "h": 1600
+        },
+        "ra": 83.773681,
+        "dec": -5.432102,
+        "radius": 1.6903,
+        "pixscale": 1.54,
+        "orientation": 357.743,
+        "parity": 1.0,
+        "fov": [
+          1.94211,
+          2.76703
+        ],
+        "objects": [
+          "NGC 1976",
+          "M 42",
+          "NGC 1982",
+          "M 43",
+          "NGC 1973",
+          "NGC 1981",
+          "NGC 1975",
+          "NGC 1980",
+          "NGC 1977",
+          "Great Orion Nebula",
+          "Orion Nebula",
+          "the Running Man Nebula",
+          "Lower Sword",
+          "Mairan's Nebula",
+          "IC 420",
+          "Upper Sword",
+          "The star Hatysa (ι Ori",
+          "44 Ori)",
+          "The star Mizan Batil I (c Ori",
+          "42 Ori)",
+          "The star Trapezium (θ1 Ori A",
+          "41 Ori A)",
+          "The star Mizan Batil II (θ2 Ori",
+          "43 Ori)",
+          "The star θ1 Ori C",
+          "41 Ori C",
+          "The star θ1 Ori D",
+          "41 Ori D",
+          "The star 45 Ori"
+        ],
+        "annotations": [
+          {
+            "names": [
+              "NGC 1973"
+            ],
+            "type": "ngc",
+            "x": 2345,
+            "y": 1601,
+            "r": 97
+          },
+          {
+            "names": [
+              "NGC 1975"
+            ],
+            "type": "ngc",
+            "x": 2223,
+            "y": 1487,
+            "r": 195
+          },
+          {
+            "names": [
+              "NGC 1976"
+            ],
+            "type": "ngc",
+            "x": 2171,
+            "y": 3133,
+            "r": 1753
+          },
+          {
+            "names": [
+              "NGC 1977"
+            ],
+            "type": "ngc",
+            "x": 2228,
+            "y": 1859,
+            "r": 199
+          },
+          {
+            "names": [
+              "NGC 1980"
+            ],
+            "type": "ngc",
+            "x": 2032,
+            "y": 4344,
+            "r": 181
+          },
+          {
+            "names": [
+              "NGC 1981"
+            ],
+            "type": "ngc",
+            "x": 2327,
+            "y": 882,
+            "r": 175
+          },
+          {
+            "names": [
+              "NGC 1982"
+            ],
+            "type": "ngc",
+            "x": 2038,
+            "y": 2842,
+            "r": 390
+          },
+          {
+            "names": [
+              "NGC 1999"
+            ],
+            "type": "ngc",
+            "x": 1385,
+            "y": 6205,
+            "r": 39
+          },
+          {
+            "names": [
+              "IC 427"
+            ],
+            "type": "ic",
+            "x": 1465,
+            "y": 5975,
+            "r": 0
+          },
+          {
+            "names": [
+              "IC 428"
+            ],
+            "type": "ic",
+            "x": 1420,
+            "y": 5588,
+            "r": 0
+          },
+          {
+            "names": [
+              "IC 420"
+            ],
+            "type": "ic",
+            "x": 4067,
+            "y": 1139,
+            "r": 117
+          },
+          {
+            "names": [
+              "ι Ori / 44 Ori",
+              "Hatysa"
+            ],
+            "type": "bright",
+            "x": 2032,
+            "y": 4344,
+            "r": 0
+          },
+          {
+            "names": [
+              "c Ori / 42 Ori",
+              "Mizan Batil I"
+            ],
+            "type": "bright",
+            "x": 2157,
+            "y": 1843,
+            "r": 0
+          },
+          {
+            "names": [
+              "θ1 Ori A / 41 Ori A",
+              "Trapezium"
+            ],
+            "type": "bright",
+            "x": 2178,
+            "y": 3128,
+            "r": 0
+          },
+          {
+            "names": [
+              "θ2 Ori / 43 Ori",
+              "Mizan Batil II"
+            ],
+            "type": "bright",
+            "x": 2107,
+            "y": 3192,
+            "r": 0
+          },
+          {
+            "names": [
+              "θ1 Ori C / 41 Ori C"
+            ],
+            "type": "bright",
+            "x": 2171,
+            "y": 3133,
+            "r": 0
+          },
+          {
+            "names": [
+              "θ1 Ori D / 41 Ori D"
+            ],
+            "type": "bright",
+            "x": 2164,
+            "y": 3128,
+            "r": 0
+          },
+          {
+            "names": [
+              "45 Ori"
+            ],
+            "type": "bright",
+            "x": 1997,
+            "y": 1878,
+            "r": 0
+          }
+        ],
+        "wcs": {
+          "width": 1123,
+          "height": 1600,
+          "crpix": [
+            444.401397705,
+            730.762681325
+          ],
+          "crval": [
+            83.9825226542,
+            -5.31971850712
+          ],
+          "cd": [
+            [
+              -0.0017279842119,
+              -6.73530068127e-05
+            ],
+            [
+              6.88361253292e-05,
+              -0.00172812098551
+            ]
+          ],
+          "flip_y": false
+        }
+      },
+      "sky_area": 5.374,
+      "showcase": true,
+      "detail": {
+        "upsample": 2,
+        "auto": true,
+        "max_width": 3405
       }
     },
     {

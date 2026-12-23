@@ -553,17 +553,29 @@ function arrange(list) {
     // Each showcase photo leads a share of the others, sized by what its block can use: a
     // centrepiece is flanked by a few, a pillar sets rows beside it, and a round photo needs
     // a wider choice for the band that crosses it. The last one takes whatever remains.
-    const need = (b) => isCentre(b) ? 5 : b.shape === 'round' ? 8 : 6;
-    const total = big.reduce((t, b) => t + need(b), 0);
+    // Two tall showcase photos in a row share one block (a pillar on each side of the rows), so
+    // several large photos do not use up all the ordinary ones between them.
+    const units = [];
+    for (let k = 0; k < big.length; k++) {
+        if (isTallPillar(big[k]) && k + 1 < big.length && isTallPillar(big[k + 1])) { units.push([big[k], big[k + 1]]); k++; }
+        else units.push([big[k]]);
+    }
+    const need = (u) => isCentre(u[0]) ? 5 : u[0].shape === 'round' ? 8 : u.length === 2 ? 5 : 6;
+    const total = units.reduce((t, u) => t + need(u), 0);
     const out = [];
     let at = 0;
-    big.forEach((b, i) => {
+    units.forEach((u, i) => {
         const left = rest.length - at;
-        const n = i === big.length - 1 ? left : Math.min(left, Math.max(need(b), Math.round(rest.length * need(b) / total)));
-        out.push(b, ...rest.slice(at, at + n));
+        const n = i === units.length - 1 ? left : Math.min(left, Math.max(need(u), Math.round(rest.length * need(u) / total)));
+        out.push(...u, ...rest.slice(at, at + n));
         at += n;
     });
     return out;
+}
+
+// a tall showcase photo that stands as a pillar (not the centrepiece, not a disc)
+function isTallPillar(e) {
+    return isShowcase(e) && !isCentre(e) && e.shape !== 'round' && e.width / e.height < 0.85;
 }
 
 function fovLabel(entry) {
@@ -855,6 +867,50 @@ function centreFor(e, cand, W, g, Hmax) {
     return best;
 }
 
+/* Twin pillars. Two tall showcase photos stand at the two ends of a block, both as tall as
+   the block, with one to four rows of the following photos between them. With the pillars
+   a1·H and a2·H wide and the rows' height linear in their width (H = A·w + c), the widths
+   must fill the grid:  a1·H + w + a2·H + 2g = W,  which gives H in closed form. The
+   arrangement is chosen to bring the pillars near their intended height with even rows. */
+function pairFor(e1, e2, cand, W, g, Hmax) {
+    const ar = (x) => x.width / x.height;
+    const a1 = ar(e1), a2 = ar(e2);
+    const heroId = heroConfig().id;
+    // a second photo of the same object does not go between the pillars: side by side at this
+    // size the two read as a repeat
+    const names = (x) => String(x.catalog || '').toLowerCase().split('·').map(t => t.trim()).filter(Boolean);
+    const taken = new Set([...names(e1), ...names(e2)]);
+    const pool = cand.filter(x => x.id !== heroId && x.shape !== 'round' && !isShowcase(x) && ar(x) < 1.9
+        && !names(x).some(t => taken.has(t))).slice(0, 8);
+    if (!pool.length) return null;
+    const row = (items) => ({ items, S: items.reduce((t, x) => t + ar(x), 0) });
+    let best = null;
+    const evaluate = (rows) => {
+        let A = 0, c = (rows.length - 1) * g;
+        rows.forEach(r => { A += 1 / r.S; c -= (r.items.length - 1) * g / r.S; });
+        const H = (A * (W - 2 * g) + c) / (1 + A * (a1 + a2));
+        const w = W - 2 * g - (a1 + a2) * H;
+        if (!(H > 0) || H > Hmax * 1.04 || H < Hmax * 0.6 || w < 240) return;
+        const hs = rows.map(r => (w - (r.items.length - 1) * g) / r.S);
+        if (hs.some(x => x < 150) || rows.some((r, i) => r.items.some(x => ar(x) * hs[i] < 130))) return;
+        const spread = Math.max(...hs) / Math.min(...hs);
+        const used = rows.flatMap(r => r.items);
+        const score = Math.abs(H - Hmax) / Hmax + 0.35 * (spread - 1) - 0.03 * used.length;
+        if (!best || score < best.score) best = { type: 'pair', left: e1, right: e2, p1: a1 * H, p2: a2 * H, H, rows: rows.map(r => r.items), used, score };
+    };
+    const orders = [pool, pool.slice().sort((x, y) => ar(y) - ar(x)), pool.slice().sort((x, y) => ar(x) - ar(y))];
+    for (let k = 1; k <= 4; k++) for (let mask = 0; mask < (1 << k); mask++) {
+        const sizes = Array.from({ length: k }, (_, i) => (mask >> i & 1) + 1);
+        const total = sizes.reduce((t, x) => t + x, 0);
+        orders.forEach(order => {
+            if (total > order.length) return;
+            let at = 0;
+            evaluate(sizes.map(n => { const r = row(order.slice(at, at + n)); at += n; return r; }));
+        });
+    }
+    return best;
+}
+
 function computeBlocks(list, W, g, h) {
     const items = list.slice();
     const ar = (e) => e.width / e.height;
@@ -985,6 +1041,29 @@ function computeBlocks(list, W, g, h) {
             continue;
         }
 
+        if (isTallPillar(e) && !cand.length && i + 1 < n && isTallPillar(items[i + 1])) {
+            // the next photo is a tall showcase too: one block, a pillar at each end
+            let j2 = i + 2;
+            while (j2 < n && !isShowcase(items[j2])) j2++;
+            const cand2 = items.slice(i + 2, j2);
+            const pair = W >= 960 ? pairFor(e, items[i + 1], cand2, W, g, H0max) : null;
+            if (pair) {
+                blocks.push(pair);
+                const taken = new Set(pair.used.map(x => x.id));
+                items.splice(i + 2, cand2.length, ...cand2.filter(x => !taken.has(x.id)));
+                n = items.length;
+                i += 2;
+                continue;
+            }
+            if (cand2.length >= 2) {
+                // no room for both in one block: each pillar takes half of the photos that
+                // follow, so neither stands alone with empty space beside it
+                const second = items.splice(i + 1, 1)[0];
+                items.splice(i + 1 + Math.ceil(cand2.length / 2), 0, second);
+                continue;
+            }
+        }
+
         if (a >= 1.9) {                            // a panorama takes a row of its own
             blocks.push({ type: 'row', items: [e], capped: false, height: h });
             i += 1;
@@ -1080,6 +1159,7 @@ function layoutGrid() {
         c.classList.remove('pillar');
         c.style.removeProperty('left');
         c.style.removeProperty('width');
+        c.style.removeProperty('flex');
         return c;
     };
     const div = (cls) => { const d = document.createElement('div'); d.className = cls; return d; };
@@ -1101,6 +1181,16 @@ function layoutGrid() {
         computeBlocks(shown, W, g, h).forEach(b => {
             if (b.type === 'row') { frag.appendChild(makeRow(b.items, b.capped, b.height, b.center)); return; }
             if (b.type === 'transit') { frag.appendChild(renderTransit(b, W, g, cardOf, div)); return; }
+            if (b.type === 'pair') {
+                // pillar | rows | pillar; the rows take whatever width is left
+                const block = div('g-block g-pair');
+                const pillarOf = (e, w) => { const c = cardOf(e); c.classList.add('pillar'); c.style.flex = `0 0 ${w.toFixed(2)}px`; return c; };
+                const mid = div('g-side');
+                b.rows.forEach(items => mid.appendChild(makeRow(items, false, 0, false)));
+                block.append(pillarOf(b.left, b.p1), mid, pillarOf(b.right, b.p2));
+                frag.appendChild(block);
+                return;
+            }
             if (b.type === 'centre') {
                 // left rows | the photo | right rows; the right side takes whatever width is left,
                 // so rounding never opens a gap

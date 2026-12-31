@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-23T09:23:39Z",
+  "updated": "2026-12-31T11:03:47Z",
   "settings": {
     "hero": {
       "id": "milky-way",
@@ -354,31 +354,35 @@
       "description": "A hundred-light-year ribbon of hydrogen, glowing under UV light from the star Menkib. Named for its shape, not its weather.",
       "skyTarget": "NGC 1499",
       "visible": true,
-      "original": "gallery/California_2xUpsampled_reddragon.jpg",
-      "width": 7116,
-      "height": 3216,
-      "placeholder": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDkkj3Yzk57CrAiVFLSxEr0+ZsEVVDFeQcGkyT1JNBtGcYrbUll8oH5F/8AHs0VDRQRKV3c/9k=",
-      "color": "#21030a",
+      "original": "gallery/Dragon_3xUpsampled_Dusty_V2.jpg",
+      "width": 11445,
+      "height": 17160,
+      "placeholder": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAYABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDk6Klto0d/3rbUAyff2onaMnEQwB39aB20uRZooooEf//Z",
+      "color": "#100d0d",
       "srcset": [
         {
           "src": "gallery/_web/california-640.jpg",
-          "w": 640
+          "w": 427
         },
         {
           "src": "gallery/_web/california-1024.jpg",
-          "w": 1024
+          "w": 683
         },
         {
           "src": "gallery/_web/california-1600.jpg",
-          "w": 1600
+          "w": 1067
         },
         {
           "src": "gallery/_web/california-2400.jpg",
-          "w": 2400
+          "w": 1601
         },
         {
           "src": "gallery/_web/california-3200.jpg",
-          "w": 3200
+          "w": 2134
+        },
+        {
+          "src": "gallery/_web/california-5120.jpg",
+          "w": 3415
         }
       ],
       "acquisition": {
@@ -420,65 +424,77 @@
         "avif": [
           {
             "src": "gallery/_web/california-640.avif",
-            "w": 640,
-            "h": 289,
-            "bytes": 26982
+            "w": 427,
+            "h": 640,
+            "bytes": 44830
           },
           {
             "src": "gallery/_web/california-1024.avif",
-            "w": 1024,
-            "h": 463,
-            "bytes": 62211
+            "w": 683,
+            "h": 1024,
+            "bytes": 97830
           },
           {
             "src": "gallery/_web/california-1600.avif",
-            "w": 1600,
-            "h": 723,
-            "bytes": 150087
+            "w": 1067,
+            "h": 1600,
+            "bytes": 148664
           },
           {
             "src": "gallery/_web/california-2400.avif",
-            "w": 2400,
-            "h": 1085,
-            "bytes": 324007
+            "w": 1601,
+            "h": 2400,
+            "bytes": 270638
           },
           {
             "src": "gallery/_web/california-3200.avif",
-            "w": 3200,
-            "h": 1446,
-            "bytes": 529187
+            "w": 2134,
+            "h": 3200,
+            "bytes": 408372
+          },
+          {
+            "src": "gallery/_web/california-5120.avif",
+            "w": 3415,
+            "h": 5120,
+            "bytes": 648951
           }
         ],
         "jpg": [
           {
             "src": "gallery/_web/california-640.jpg",
-            "w": 640,
-            "h": 289,
-            "bytes": 44445
+            "w": 427,
+            "h": 640,
+            "bytes": 59675
           },
           {
             "src": "gallery/_web/california-1024.jpg",
-            "w": 1024,
-            "h": 463,
-            "bytes": 107216
+            "w": 683,
+            "h": 1024,
+            "bytes": 153138
           },
           {
             "src": "gallery/_web/california-1600.jpg",
-            "w": 1600,
-            "h": 723,
-            "bytes": 260160
+            "w": 1067,
+            "h": 1600,
+            "bytes": 319189
           },
           {
             "src": "gallery/_web/california-2400.jpg",
-            "w": 2400,
-            "h": 1085,
-            "bytes": 578157
+            "w": 1601,
+            "h": 2400,
+            "bytes": 546316
           },
           {
             "src": "gallery/_web/california-3200.jpg",
-            "w": 3200,
-            "h": 1446,
-            "bytes": 997156
+            "w": 2134,
+            "h": 3200,
+            "bytes": 770202
+          },
+          {
+            "src": "gallery/_web/california-5120.jpg",
+            "w": 3415,
+            "h": 5120,
+            "bytes": 1377340
           }
         ]
       },
@@ -487,24 +503,31 @@
       "downloads": [
         {
           "label": "Full resolution JPEG",
-          "url": "gallery/California_2xUpsampled_reddragon.jpg",
-          "width": 7116,
-          "height": 3216,
-          "bytes": 13259710
+          "url": "gallery/Dragon_3xUpsampled_Dusty_V2.jpg",
+          "width": 11445,
+          "height": 17160,
+          "bytes": 22882559
+        },
+        {
+          "label": "Extra large JPEG",
+          "url": "gallery/_web/california-5120.jpg",
+          "width": 3415,
+          "height": 5120,
+          "bytes": 1377340
         },
         {
           "label": "Large JPEG",
           "url": "gallery/_web/california-3200.jpg",
-          "width": 3200,
-          "height": 1446,
-          "bytes": 997156
+          "width": 2134,
+          "height": 3200,
+          "bytes": 770202
         },
         {
           "label": "Medium JPEG",
           "url": "gallery/_web/california-1600.jpg",
-          "width": 1600,
-          "height": 723,
-          "bytes": 260160
+          "width": 1067,
+          "height": 1600,
+          "bytes": 319189
         }
       ],
       "versions": [],
@@ -512,42 +535,47 @@
         "main": {
           "dzi": "tiles/california/main.dzi",
           "files": "tiles/california/main_files/",
-          "width": 6000,
-          "height": 2712,
+          "width": 4002,
+          "height": 6000,
           "tile_size": 256,
           "overlap": 1,
           "format": "webp",
           "levels": 14,
-          "tiles": 371,
-          "bytes": 2587254,
-          "signature": "867059670f7e3e78:0:6000:256:1:webp:88"
+          "tiles": 521,
+          "bytes": 1609688,
+          "signature": "6cae3f5f25276a9d:0:6000:256:1:webp:88"
         }
       },
-      "source": "867059670f7e3e78:0",
+      "sky_area": 15.977,
+      "shape": "rect",
+      "source": "6cae3f5f25276a9d:0",
       "solve": {
         "status": "solved",
-        "solved_at": "2026-10-31",
+        "solved_at": "2026-12-31",
         "service": "nova.astrometry.net",
-        "submission": 16380195,
-        "job": 17215837,
+        "submission": 16704711,
+        "job": 17541092,
         "image": {
           "src": "gallery/_web/california-1600.jpg",
-          "w": 1600,
-          "h": 723
+          "w": 1067,
+          "h": 1600
         },
-        "ra": 60.176861,
-        "dec": 36.465322,
-        "radius": 1.2905,
-        "pixscale": 1.18985,
-        "orientation": 321.456,
-        "parity": -1.0,
+        "ra": 60.290648,
+        "dec": 36.516264,
+        "radius": 2.9416,
+        "pixscale": 1.02671,
+        "orientation": 8.868,
+        "parity": 1.0,
         "fov": [
-          2.35194,
-          1.06278
+          3.2641,
+          4.89462
         ],
         "objects": [
           "NGC 1499",
-          "California Nebula"
+          "California Nebula",
+          "The star 49 Per",
+          "The star Menkib (ξ Per",
+          "46 Per)"
         ],
         "annotations": [
           {
@@ -555,51 +583,77 @@
               "NGC 1499"
             ],
             "type": "ngc",
-            "x": 4953,
-            "y": 885,
-            "r": 4034
+            "x": 4354,
+            "y": 9313,
+            "r": 4675
           },
           {
             "names": [
               "IC 2005"
             ],
             "type": "ic",
-            "x": 1501,
-            "y": 1980,
-            "r": 9
+            "x": 8022,
+            "y": 7278,
+            "r": 10
+          },
+          {
+            "names": [
+              "IC 2027"
+            ],
+            "type": "ic",
+            "x": 1620,
+            "y": 7039,
+            "r": 27
+          },
+          {
+            "names": [
+              "ξ Per / 46 Per",
+              "Menkib"
+            ],
+            "type": "bright",
+            "x": 7643,
+            "y": 10872,
+            "r": 0
+          },
+          {
+            "names": [
+              "49 Per"
+            ],
+            "type": "bright",
+            "x": 242,
+            "y": 5055,
+            "r": 0
           }
         ],
         "wcs": {
-          "width": 1600,
-          "height": 723,
+          "width": 1067,
+          "height": 1600,
           "crpix": [
-            1176.06411743,
-            313.219242096
+            797.3690389,
+            1001.46820068
           ],
           "crval": [
-            60.7693427298,
-            36.1789057307
+            59.4180643825,
+            35.78800583
           ],
           "cd": [
             [
-              0.00114977212525,
-              -0.000916033402913
+              -0.0030230974974,
+              0.00047182835992
             ],
             [
-              -0.000915856900363,
-              -0.00114964291175
+              -0.000471365750722,
+              -0.00302203504166
             ]
           ],
           "flip_y": false
         }
       },
-      "sky_area": 2.5,
-      "showcase": false,
-      "shape": "rect",
+      "showcase": true,
       "detail": {
-        "upsample": 2,
+        "upsample": 3,
         "auto": true,
-        "max_width": 5337
+        "max_width": 5722
       }
     },
     {

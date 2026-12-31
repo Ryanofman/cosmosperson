@@ -205,6 +205,18 @@ KNOWN_ORIGINALS = {
         "layout": {"span": 1, "focal": [0.5, 0.5], "prominence": "centerpiece"},
         "zoom": {"upsample": 2},        # 2x export; its scale (1.43"/px) matches neither native scale
     },
+    # made from Ryan's 16-bit TIFF master by tools/from_tiff.py; replaces the earlier close crop
+    "Dragon_3xUpsampled_Dusty_V2.jpg": {
+        "id": "california",
+        "title": "The California Nebula",
+        "catalog": "NGC 1499",
+        "type": "Emission Nebula",
+        "category": "nebulae",
+        "constellation": "Perseus",
+        "distance": "≈ 1,500 light-years",
+        "skyTarget": "NGC 1499",
+        "description": "A hundred-light-year ribbon of hydrogen, glowing under UV light from the star Menkib. Named for its shape, not its weather.",
+    },
     "M42_Dusty_2xpsampled_Cropped.jpg": {
         "id": "orion",
         "title": "The Orion Nebula",

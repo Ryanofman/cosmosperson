@@ -154,7 +154,9 @@ column or a band. Below 960 px, or when too few photos follow it, the centrepiec
 full-width row of its own; on a phone it is simply first.
 
 Each showcase photo leads a share of the ordinary photos sized by what its block can use:
-about 5 for a centrepiece, 6 for a pillar and 8 for a round photo's band.
+about 5 for a centrepiece, 6 for a pillar and 8 for a round photo's band. When there are
+fewer ordinary photos than the blocks would like, the blocks after the first share what there
+is in proportion, so the last one is not left with nothing to stand beside.
 
 ### Twin pillars
 
@@ -165,6 +167,25 @@ leads one share of about 5 photos, so several large photos do not use up the ord
 round photo's band needs further down. A second photo of the same object (one that shares a
 catalogue name with either pillar) is kept out of the block and joins the rows after it. Below
 960 px each pillar takes half of the following photos and stands beside its own rows.
+
+### Three in a row
+
+Three tall showcase photos that follow one another stand side by side as one row: every photo
+whole, all the same height, the row as wide as the grid (`computeBlocks` in `gallery.js`). The
+row needs no ordinary photos, which leaves them for the rows and the round photo's band
+further down; the three lead a share of about 4, set in ordinary rows after them. Where the
+window is too short for the full-width row (it would stand taller than a pillar may), the row
+keeps the pillar height and sits in the middle. Four tall ones make two pairs; five make a
+row of three and a pair.
+
+## TIFF masters
+
+A 16-bit TIFF cannot be published as it is: browsers do not show TIFF, and GitHub refuses
+files over 100 MB. `python tools/from_tiff.py gallery/<name>.tif` writes `<name>.jpg` beside
+it (full size, quality 95, no colour subsampling, colour profile kept) and prints how far the
+JPEG is from the master; that JPEG is the original the build uses and the "Full resolution"
+download. It reads uncompressed 8-bit, 16-bit and 32-bit float RGB TIFFs as PixInsight writes
+them. `gallery/*.tif` is git-ignored, so the master stays on the computer.
 
 ## Round photos
 

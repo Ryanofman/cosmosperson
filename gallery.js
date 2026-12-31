@@ -553,20 +553,31 @@ function arrange(list) {
     // Each showcase photo leads a share of the others, sized by what its block can use: a
     // centrepiece is flanked by a few, a pillar sets rows beside it, and a round photo needs
     // a wider choice for the band that crosses it. The last one takes whatever remains.
-    // Two tall showcase photos in a row share one block (a pillar on each side of the rows), so
-    // several large photos do not use up all the ordinary ones between them.
+    // Tall showcase photos in a row share one block, so several large photos do not use up all
+    // the ordinary ones between them: two stand as a pillar on each side of a few rows, three
+    // stand side by side as one row (which needs no ordinary photos at all).
     const units = [];
-    for (let k = 0; k < big.length; k++) {
-        if (isTallPillar(big[k]) && k + 1 < big.length && isTallPillar(big[k + 1])) { units.push([big[k], big[k + 1]]); k++; }
-        else units.push([big[k]]);
+    for (let k = 0; k < big.length;) {
+        let run = 0;
+        while (k + run < big.length && isTallPillar(big[k + run])) run++;
+        const take = run === 3 || run >= 5 ? 3 : run >= 2 ? 2 : 1;
+        units.push(big.slice(k, k + take));
+        k += take;
     }
-    const need = (u) => isCentre(u[0]) ? 5 : u[0].shape === 'round' ? 8 : u.length === 2 ? 5 : 6;
+    const need = (u) => isCentre(u[0]) ? 5 : u[0].shape === 'round' ? 8 : u.length === 3 ? 4 : u.length === 2 ? 5 : 6;
     const total = units.reduce((t, u) => t + need(u), 0);
+    // With fewer ordinary photos than the blocks would like, the blocks after the first share
+    // what there is in proportion, so the last one is not left with nothing to stand beside.
+    const short = rest.length < total;
+    const lead = need(units[0]);
     const out = [];
     let at = 0;
     units.forEach((u, i) => {
         const left = rest.length - at;
-        const n = i === units.length - 1 ? left : Math.min(left, Math.max(need(u), Math.round(rest.length * need(u) / total)));
+        const fair = short && i > 0
+            ? Math.round((rest.length - lead) * need(u) / (total - lead))
+            : Math.max(need(u), Math.round(rest.length * need(u) / total));
+        const n = i === units.length - 1 ? left : Math.min(left, fair);
         out.push(...u, ...rest.slice(at, at + n));
         at += n;
     });
@@ -994,9 +1005,12 @@ function computeBlocks(list, W, g, h) {
             while (j < n && !isShowcase(items[j])) j++;
             const carry = pushRows(items.slice(i, j), j >= n);
             if (carry.length) {
-                // move them to just after the showcase photo at j
+                // move them to just after the showcase photo at j (after the last of them, where
+                // tall ones stand together: between them they would break the group apart)
+                let group = 1;
+                if (isTallPillar(items[j])) while (j + group < n && isTallPillar(items[j + group])) group++;
                 items.splice(j - carry.length, carry.length);
-                items.splice(j - carry.length + 1, 0, ...carry);
+                items.splice(j - carry.length + group, 0, ...carry);
                 i = j - carry.length;
             } else {
                 i = j;
@@ -1038,6 +1052,18 @@ function computeBlocks(list, W, g, h) {
                 blocks.push({ type: 'moment', item: e, d });
             }
             i += 1;
+            continue;
+        }
+
+        if (isTallPillar(e) && !cand.length && i + 2 < n && isTallPillar(items[i + 1]) && isTallPillar(items[i + 2])) {
+            // Three tall showcase photos together stand side by side: one row, every photo whole
+            // and all the same height. Where the screen is too short for the row to run the full
+            // width, it keeps the intended height and sits in the middle.
+            const trio = items.slice(i, i + 3);
+            const H = (W - 2 * g) / trio.reduce((t, x) => t + ar(x), 0);
+            const fits = H <= H0max * 1.04;
+            blocks.push({ type: 'row', items: trio, capped: !fits, height: fits ? H : H0max, center: true });
+            i += 3;
             continue;
         }
 

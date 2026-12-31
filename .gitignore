@@ -45,6 +45,11 @@ notes.txt
 todo.txt
 personal/
 
+# TIFF masters stay on this computer: GitHub refuses files over 100 MB and browsers cannot
+# show a TIFF. tools/from_tiff.py makes the JPEG the site uses from each one.
+gallery/*.tif
+gallery/*.tiff
+
 # Large image files (optional - remove if you want to track these)
 # *.tif
 # *.tiff
